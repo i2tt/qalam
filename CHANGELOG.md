@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.1.0
+
+Release date 2026-12-04
+
+- Runs only when asked: marked `disable-model-invocation` for Claude Code, so it starts with `/qalam`, and tells other agents never to apply it on their own
+- Embedded mode, which applied the rules when another task used the skill, is replaced by a writing mode that runs only on request
+- Removed stray text at the end of the README
+
 ## 5.0.0
 
 Release date 2026-11-17

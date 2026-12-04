@@ -26,6 +26,7 @@ The rewrite removes the opening claim, the contrast formula, the productivity an
 - Added a fact ledger that records names, numbers, dates, and quotes before editing and checks the rewrite against it
 - Forbade adding any detail that does not come from the text, the user, or a source read in the session
 - Added review mode, which flags tells without rewriting
+- Runs only when asked, never on its own
 - Added a section on vague figures (pattern 27)
 - Added a rule that output stays in the language and register of the input
 - Protected historical text and older translations from modernization
@@ -44,16 +45,19 @@ For any other agent that supports skills, place SKILL.md inside a folder named q
 
 ## Usage
 
-- Pasted text: write "use qalam on this text" and paste the text
-- A file: write "use qalam on README.md"
-- Check only: write "check this text with qalam without rewriting"
+Qalam never runs automatically. In Claude Code it is marked `disable-model-invocation`, so the model cannot load it by itself; start it yourself with `/qalam`. In other agents, ask for it by name.
+
+- Pasted text: `/qalam` and paste the text
+- A file: `/qalam README.md`
+- Check only: `/qalam check this text without rewriting`
+- While writing: `/qalam while you write this PR description`, for that request only
 - To keep your own voice: paste a sample of your writing and the skill will follow the sample over the default rules
 
 ## Modes
 
 - Pasted text returns a draft, a list of remaining patterns, and the final version
 - File mode reads the whole file, edits prose only, leaves code, commands, paths, YAML, and link targets unchanged, and summarizes which sections it reviewed and which it did not cover
-- Embedded mode returns only the final text when another task uses the skill for a pull request, commit message, or document
+- Writing mode returns only the final text when you ask for qalam while writing a pull request, commit message, or document
 - Review mode returns each tell with its quote, pattern number, and strength, without rewriting
 
 ## Method
@@ -137,4 +141,4 @@ The patterns come from the Wikipedia guide Signs of AI writing maintained by the
 <p align="center">
   <a href="https://github.com/i2tt"><img src="https://img.shields.io/badge/AgentcYper-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="i2tt" /></a>
   <a href="https://soar-team.xyz/"><img src="https://img.shields.io/badge/Website-soar--team.xyz-111111?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-</p>NSE.
+</p>
